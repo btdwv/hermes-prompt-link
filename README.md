@@ -109,39 +109,6 @@ hermes://open/prompt-link?text=%E5%A4%84%E7%90%86...&k=YOUR_KEY
 hermes://open/prompt-link?text=<URL 编码的指令>&k=<密钥>
 ```
 
-### 3. 把旧的 WebUI `?prompt=` 链接换成本插件格式
-
-旧格式是 Hermes WebUI（默认 8787 端口）的深链：
-
-```text
-http://<主机>:8787/?prompt=<URL 编码的提示词>
-```
-
-换成：
-
-```text
-hermes://open/prompt-link?text=<同一段 URL 编码的提示词>&k=<密钥>
-```
-
-提示词不用重新解码再编码，直接照搬 `prompt=` 后面那串：
-
-```python
-import os
-import re
-
-KEY = os.environ["PROMPT_LINK_KEY"]
-body = re.sub(
-    r"http://[^/\s]+:8787/\?prompt=([^\s&]+)",
-    rf"hermes://open/prompt-link?text=\1&k={KEY}",
-    body,
-)
-```
-
-注意：
-
-- 旧 WebUI 深链在新对话页预填的是浏览器里的 WebUI；换成新格式后，点开的是桌面端的新对话。
-- 如果脚本里有公共的链接拼接函数，改那个函数即可覆盖所有邮件。
-
 ## 注意
 
 - 只在装了桌面端的机器上生效；浏览器网页端和手机不支持。
