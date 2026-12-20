@@ -137,6 +137,8 @@ function startWatcher(ctx) {
     const hash = window.location.hash || ''
     const { path } = parseHash(hash)
     if (path !== ROUTE_OPEN && path !== ROUTE_PLUGIN) {
+      // 离开路由后已处理记录要清掉，同一个链接再次进来才会重新处理
+      last = ''
       return
     }
     if (hash === last) {
